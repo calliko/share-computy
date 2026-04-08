@@ -124,6 +124,18 @@
     background: url("img/pack1/viber.svg") no-repeat;
     background-size: contain;
 }
+#share_computy .share-item.max,
+#share_computy .share-item.max:focus,
+#share_computy .share-item.max:active{
+    background: linear-gradient(45deg, rgba(67, 202, 254, 1) 0%, rgba(43, 43, 183, 1) 100%)
+}
+#share_computy .share-item.max .icon{
+    width: 15px;
+    height: 15px;
+    background: url("img/pack1/max.svg") no-repeat;
+    background-size: contain;
+}
+
 #share_computy .share-item [data-value="0"] {
     margin-left: 0;
     font-size: 0;

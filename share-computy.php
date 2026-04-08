@@ -1,9 +1,9 @@
 <?php
 /*
 * Plugin Name:   Share computy
-* Version:       1.2.6
+* Version:       1.3.0
 * Text Domain:   share-computy
-* Plugin URI:    https://computy.ru/blog/plugin-share-computy
+* Plugin URI:    https://wordpress.org/plugins/share-computy/
 * Description:    Displaying share buttons for an article, page or product card using the [buttons_share_computy] shortcode.
 * Author:        computy
 * Author URI:    https://computy.ru
@@ -14,7 +14,7 @@ define( 'SHARE_COMPUTY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 if ( ! defined( 'SHARE_COMPUTY_PLUGIN_URL' ) ) {
     define( 'SHARE_COMPUTY_PLUGIN_URL', plugins_url( '/', __FILE__ ) );
 }
-define( 'SHARE_COMPUTY_VERSION', '1.2.6' );
+define( 'SHARE_COMPUTY_VERSION', '1.3.0' );
 
 /*Страница админки*/
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
@@ -187,8 +187,13 @@ function total_post_share_computy_shortcode(){
         "SELECT COUNT(*) FROM " . $table_name. " WHERE  post_id = %d AND vote= %s",
         $post_id,'viber'
     ) );
+    $count8 = $wpdb->get_var( $wpdb->prepare(
+        "SELECT COUNT(*) FROM " . $table_name. " WHERE  post_id = %d AND vote= %s",
+        $post_id,'max'
+    ) );
 
-    return $count1+$count2+$count3+$count4+$count5+$count6+$count7;
+
+    return $count1+$count2+$count3+$count4+$count5+$count6+$count7+$count8;
 
 }
 /*Вывод общего количество репостов для записи*/

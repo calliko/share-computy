@@ -102,6 +102,7 @@ $trans2 = __( 'Title before buttons', 'share-computy' );
         $checkedtg = isset($val['share-tg']) ? "checked" : "";
         $checkedwhatsapp = isset($val['share-whatsapp']) ? "checked" : "";
         $checkedviber = isset($val['share-viber']) ? "checked" : "";
+         $checkedmax = isset($val['share-max']) ? "checked" : "";
         ?>
         <input id="share-social-vk" name="share_computy_option[share-vk]" type="checkbox" value="1" <?php echo $checkedvk; ?>>
         <label for="share-social-vk" >VK</label>
@@ -123,6 +124,9 @@ $trans2 = __( 'Title before buttons', 'share-computy' );
 <br>
         <input id="share-social-viber" name="share_computy_option[share-viber]" type="checkbox" value="1" <?php echo $checkedviber; ?>>
         <label for="share-social-viber" >VIBER</label>
+        <br>
+        <input id="share-social-viber" name="share_computy_option[share-max]" type="checkbox" value="1" <?php echo $checkedmax; ?>>
+        <label for="share-social-viber" >MAX</label>
     <?php }
 
 

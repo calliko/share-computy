@@ -45,6 +45,10 @@ function share_computy_buttons(){
         "SELECT COUNT(*) FROM " . $table_name. " WHERE  post_id = %d AND vote= %s",
         $post_id,'viber'
     ) );
+    $count8 = $wpdb->get_var( $wpdb->prepare(
+        "SELECT COUNT(*) FROM " . $table_name. " WHERE  post_id = %d AND vote= %s",
+        $post_id,'max'
+    ) );
    $sesid = session_id();
     $table_lc = $wpdb->get_row( $wpdb->prepare(
         "SELECT * FROM " . $table_name. " WHERE  post_id = %d AND session_id= %s",
@@ -96,6 +100,11 @@ function share_computy_buttons(){
         $share_buttons .= '<a rel="nofollow noopener"  href="viber://forward?text='.$url.' '.$desc.'" onclick="go(\'viber://forward?text='.$url.' '.$desc.'\'); return false;" class="share-item viber" data-type="viber" title="'. __( 'Viber', 'share-computy' ).'" data-title="'. __( 'Viber', 'share-computy' ).'">
      <div class="icon"></div>
     <span class="value" data-value="'.$count7.'">'.$count7.'</span></a>';
+    }
+    if(isset($val['share-max'])){
+        $share_buttons .= '<a rel="nofollow noopener"  href="https://max.ru/:share?text='.$url.' '.$desc.'" onclick="go(\'https://max.ru/:share?text='.$url.' '.$desc.'\'); return false;" class="share-item max" data-type="viber" title="'. __( 'Max', 'share-computy' ).'" data-title="'. __( 'Max', 'share-computy' ).'">
+     <div class="icon"></div>
+    <span class="value" data-value="'.$count8.'">'.$count8.'</span></a>';
     }
     return '
 <script>
